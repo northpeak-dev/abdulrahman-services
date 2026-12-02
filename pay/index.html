@@ -50,6 +50,8 @@ header.top .btn{padding:8px 14px;font-size:.9rem}
 .hero .btn-outline{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}.hero .btn-outline:hover{background:rgba(255,255,255,.1)}
 .pay-ways{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:#cfe3e5}
 .pay-ways span::before{content:"✓";color:var(--gold-l);margin-inline-end:6px;font-weight:800}
+.pay-safe{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.6}
+.hero .pay-safe{margin-top:16px;font-size:.92rem;color:#cfe3e5}
 .hero-card{background:#fff;color:var(--ink);border-radius:var(--r);padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .hero-card h2{font-size:1.05rem;color:var(--t900);margin-bottom:10px}
 .hero-card ul{list-style:none;display:grid;gap:10px}
@@ -186,7 +188,8 @@ const PAYPAL_BUTTONS = {                 // معرّفات أزرار PayPal (ف
         <a class="btn btn-gold" href="#packages">شوف الباقات والأسعار</a>
         <a class="btn btn-outline" href="https://salla.sa/Wajeedoud" target="_blank" rel="noopener">شاهد متجر من أعمالي</a>
       </div>
-      <div class="pay-ways"><span>بطاقة بنكية عبر PayPal</span><span>أو تحويل بنكي</span></div>
+      <p class="pay-safe">ادفع بأمان: مدى، فيزا، ماستركارد، أبل باي 🔒</p>
+      <div class="pay-ways"><span>ادفع بالبطاقة أو أبل باي</span><span>أو تحويل بنكي</span></div>
     </div>
     <aside class="hero-card" aria-label="كيف تتم الطلبات">
       <h2>كيف تتم الطلبات</h2>
@@ -307,9 +310,10 @@ const PAYPAL_BUTTONS = {                 // معرّفات أزرار PayPal (ف
     <p class="terms-line" id="dlgTerms"></p>
 
     <div class="opt main">
-      <h4>١) ادفع بالبطاقة <span class="rec">PayPal</span></h4>
+      <h4>١) ادفع بالبطاقة أو أبل باي</h4>
       <p id="cardText"></p>
-      <a class="btn btn-primary btn-block" id="cardBtn" href="#" target="_blank" rel="noopener noreferrer">ادفع بالبطاقة</a>
+      <a class="btn btn-primary btn-block" id="cardBtn" href="#" target="_blank" rel="noopener noreferrer">ادفع بالبطاقة أو أبل باي</a>
+      <p class="tiny pay-safe" id="cardPaySafe">ادفع بأمان: مدى، فيزا، ماستركارد، أبل باي 🔒</p>
       <div class="unset" id="cardUnset">الدفع بالتحويل — استخدم التحويل البنكي عبر واتساب لهذه الباقة.</div>
       <p class="tiny" id="cardSmall"></p>
     </div>
@@ -373,17 +377,19 @@ function openPkg(id){
   const btn = $('cardBtn');
   const merchant = (PAYPAL_MERCHANT_NAME||'').trim();
   if(bid){
-    $('cardText').textContent = `تدفع ${fmt(now)} ريال بالبطاقة في صفحة PayPal الرسمية${merchant?` (تظهر باسم «${merchant}»)`:''}.`;
+    $('cardText').textContent = `تدفع ${fmt(now)} ريال بالبطاقة أو أبل باي${merchant?` (تظهر باسم «${merchant}»)`:''}.`;
     $('cardSmall').textContent = `يُحصَّل بالدولار: ≈ ${usd(now)}$ (على أساس ${SAR_PER_USD} ريال لكل دولار)، ويظهر لك المبلغ قبل التأكيد.`;
     btn.href = `https://www.paypal.com/ncp/payment/${encodeURIComponent(bid)}`;
     btn.classList.remove('is-disabled'); btn.removeAttribute('aria-disabled');
-    btn.style.display=''; btn.textContent = `ادفع ${fmt(now)} ريال بالبطاقة`;
+    btn.style.display=''; btn.textContent = 'ادفع بالبطاقة أو أبل باي';
+    $('cardPaySafe').style.display='';
     $('cardUnset').style.display='none';
   } else {
     $('cardText').textContent = 'الدفع بالبطاقة غير متاح لهذه الباقة.';
     $('cardSmall').textContent = '';
     btn.removeAttribute('href'); btn.classList.add('is-disabled'); btn.setAttribute('aria-disabled','true');
     btn.style.display='none'; btn.textContent='الدفع بالتحويل';
+    $('cardPaySafe').style.display='none';
     $('cardUnset').textContent = 'الدفع بالتحويل — استخدم التحويل البنكي عبر واتساب لهذه الباقة.';
     $('cardUnset').style.display='block';
   }
